@@ -29,6 +29,29 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Stream only the two shared match files. Forward ranges for seeking on mobile.
+    const filmId = url.pathname === "/film-room/works.mp4" ? "1_0jMvAL6tbhFBBLlHXCBDOsNADxUaTpT"
+      : url.pathname === "/film-room/focus.mp4" ? "1T9o0XBj9obv5932GXPtIeO_FIURSBx1B" : null;
+    if (filmId) {
+      if (!["GET", "HEAD"].includes(request.method)) return new Response(null, { status: 405 });
+      const range = request.headers.get("Range");
+      const upstream = await fetch("https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + filmId, {
+        method: request.method,
+        headers: range ? { Range: range } : {},
+      });
+      if (!upstream.ok || !upstream.headers.get("content-type")?.startsWith("video/mp4")) {
+        return new Response(null, { status: upstream.status === 416 ? 416 : 502 });
+      }
+      const headers = new Headers({
+        "Content-Type": "video/mp4", "Accept-Ranges": "bytes",
+        "Cache-Control": "private, max-age=300", "Cross-Origin-Resource-Policy": "same-origin",
+      });
+      for (const key of ["Content-Range", "Content-Length"]) {
+        const value = upstream.headers.get(key);
+        if (value) headers.set(key, value);
+      }
+      return new Response(upstream.body, { status: upstream.status, headers });
+    }
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {

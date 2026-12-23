@@ -12,7 +12,7 @@
 .filmChoices button{background:#ffffff14;border:1px solid #ffffff40;border-radius:9px;color:white;font:bold clamp(14px,3.9vw,18px) Arial;min-height:52px;cursor:pointer}
 .filmChoices button[aria-pressed=true]{background:#75d6ff;color:#061c32}
 .filmChoices small{font-weight:400;margin-left:4px}
-.film iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:black;margin:14px 0;display:block}
+.film video,.film iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:black;margin:14px 0;display:block}
 .filmMeta{font-size:14px;color:#c0d4e8;margin-top:6px}
 #recap{padding:32px 0}
 .film h2{font-size:clamp(25px,5vw,34px)}

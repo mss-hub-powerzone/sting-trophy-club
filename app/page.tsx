@@ -82,7 +82,7 @@ export default async function Home() {
             </span>
           </a>
           <div className="navlinks">
-            <a href="#calendar">Calendar</a>
+            <a href="#calendar">Calendar</a><a className="mobileFilm" href="/film-room">Film Room</a>
             <a href="#captains">Captains</a>
             <a href="#players">Players</a>
             <a href="#leadership">Coaches</a>
@@ -90,6 +90,7 @@ export default async function Home() {
             <details className="navMore">
               <summary>More <span aria-hidden>⌄</span></summary>
               <div className="navMenu">
+                <a href="/film-room"><b>Sting Film Room</b><small>Watch clips & read the recap</small></a>
                 <a href="#teams"><b>Teams</b><small>U17 & U16 pathways</small></a>
                 <a href="#schedule"><b>Match Center</b><small>League schedules & standings</small></a>
                 <a href="#media"><b>Media</b><small>Photos, video & social</small></a>
@@ -246,6 +247,10 @@ export default async function Home() {
           title="Matchdays. Moments. Memories."
           copy="Follow along for team news, scores, photos and video."
         />
+        <a href="/film-room" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,background:"#0c3157",color:"white",padding:22,borderRadius:14,marginBottom:20}}>
+          <span><strong style={{fontSize:24}}>Sting Film Room</strong><br/>U16 vs Fever United · 2 clips &amp; match recap</span>
+          <span aria-hidden="true">▶</span>
+        </a>
         <div className="socials">
           <a
             href="https://www.instagram.com/stingsoccer_trophy_club_u17b"

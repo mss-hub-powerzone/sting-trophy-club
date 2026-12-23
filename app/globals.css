@@ -78,7 +78,7 @@ nav {
 .navlinks > a:hover,
 .navlinks > a:focus-visible,
 .navMore > summary:hover { color:var(--cyan); border-bottom-color:var(--cyan); }
-.navMore { position:relative; }
+.mobileFilm { display:none; } .navMore { position:relative; }
 .navMore summary { list-style:none; cursor:pointer; }
 .navMore summary::-webkit-details-marker { display:none; }
 .navMore summary span { color:var(--cyan); margin-left:3px; }
@@ -794,7 +794,7 @@ footer {
   }
   .navlinks::-webkit-scrollbar { display:none; }
   .navlinks > a,.navMore > summary { white-space:nowrap; padding:13px 0 12px; }
-  .navMore { display:none; }
+  .navMore { display:none; } .navlinks .mobileFilm { display:block; }
   .navcta {
     padding: 10px;
   }
